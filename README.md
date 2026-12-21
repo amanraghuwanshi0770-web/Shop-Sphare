@@ -160,7 +160,7 @@ The main objective of ShopSphere is to develop a complete e-commerce application
 
 ## 👨‍💻 Developer
 
-**Developed by:** Your Name
+**Developed by:** Aman raghuwanshi
 
 **Project Name:** ShopSphere
 
