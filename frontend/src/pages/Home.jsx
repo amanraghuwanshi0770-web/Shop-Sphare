@@ -56,7 +56,7 @@ export default function Home() {
         <div className="hero-copy">
           <span className="eyebrow"> THE EVERYDAY COLLECTION </span>
 
-          <h1>Find your next<br/><div>favourite thing.</div> </h1>
+          <h1>Aman Raghuwanshi<br/><div>favourite thing.</div> </h1>
 
           <p>Thoughtfully selected products, everyday essentials
             and a shopping experience made simple.</p>
@@ -193,9 +193,6 @@ export default function Home() {
 
         </div>
 
-        <div className="promo-mark">
-          S<span>✳</span>
-        </div>
       </section>
     </main>
   );
