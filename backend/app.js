@@ -34,7 +34,7 @@ app.use("/api/v1/cart", cartRoutes);
 app.use("/api/v1/reviwe", reviweRoutes);
 app.use("/api/v1/category", categoryRoutes);
 
-const frontendPath = path.join(__dirname, "../frontend/dist");
+const frontendPath = path.join(__dirname, "./public");
 
 app.use(express.static(frontendPath));
 
