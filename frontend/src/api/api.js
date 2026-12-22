@@ -41,9 +41,15 @@ export const getMe = async () =>
 
 
 // ================= PRODUCTS =================
-export const getProducts = async () =>
-  (await api.get("/api/v1/product/getProducts")).data;
-
+export const getProducts = async (page = 1, limit = 10) =>
+  (
+    await api.get("/api/v1/product/getProducts", {
+      params: {
+        page,
+        limit,
+      },
+    })
+  ).data;
 export const getProductById = async (id) =>
   (await api.get(`/api/v1/product/getProduct/${id}`)).data;
 

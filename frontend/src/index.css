@@ -1818,3 +1818,68 @@ a {
     min-width: 0;
   }
 }
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 35px 0;
+  padding: 15px;
+}
+
+/* Pagination Buttons */
+.pagination button {
+  padding: 10px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.pagination button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+/* Disabled Button */
+.pagination button:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Page Number */
+.pagination span {
+  font-size: 15px;
+  font-weight: 600;
+  color: #1e293b;
+  background: #f1f5f9;
+  padding: 10px 16px;
+  border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .pagination {
+    gap: 10px;
+    margin: 25px 0;
+  }
+
+  .pagination button {
+    padding: 9px 15px;
+    font-size: 13px;
+  }
+
+  .pagination span {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+}

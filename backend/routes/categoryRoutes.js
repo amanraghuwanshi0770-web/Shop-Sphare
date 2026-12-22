@@ -1,8 +1,9 @@
 import express from 'express'
 
 import {createCategory,getAllCategory,
-     getMainCategory,updateCategory,
-    deleteCategory,getSubCategory,getCategoryById} from '../controllers/categoryController.js'
+     getMainCategory,updateCategory, deleteCategory,
+     getSubCategory,getCategoryById}
+     from '../controllers/categoryController.js'
 
 import protect from '../middlewares/auth.js'
 import role from '../middlewares/role.js'

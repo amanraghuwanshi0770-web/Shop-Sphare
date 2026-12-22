@@ -176,6 +176,7 @@ export const updateCart = async (req, res) => {
     }
 };
 
+
 export const deleteCart = async (req, res) => {
     try {
         const product = req.body?.product || req.params.id;
@@ -198,7 +199,7 @@ export const deleteCart = async (req, res) => {
         const cart = await Cart.findOneAndUpdate(
             { user: userId },
             { $pull: { products: { product } } },
-            { new: true }
+            { returnDocument: "after" }
         ).populate("products.product");
 
         if (!cart) {
@@ -213,6 +214,7 @@ export const deleteCart = async (req, res) => {
             message: "Item removed from cart successfully",
             cart
         });
+
     } catch (error) {
         return res.status(500).json({
             success: false,
