@@ -1,5 +1,6 @@
 import mongoose from "mongoose";
 import Product from "../models/productModel.js";
+import redis from "../config/redis.js";
 
 const toSlug = (text) =>
   text
@@ -89,15 +90,27 @@ const getProducts = async (req, res) => {
     const page = Math.max(1, Number(req.query.page) || 1);
     const limit = Math.min(100, Math.max(1, Number(req.query.limit) || 10));
 
+    const cachedProducts = await redis.get("products:all");
     const skip = (page - 1) * limit;
+
+    if(cachedProducts){
+      return res.status(200).json({
+        success: true,
+        message: "Products fetched successfully (from cache)",
+        products: JSON.parse(cachedProducts)
+      });
+    }
 
     const products = await Product.find()
       .sort({ createdAt: -1 })
       .skip(skip)
       .limit(limit);
 
+    await redis.set("products:all", JSON.stringify(products), "EX", 300);
+
     const totalProducts = await Product.countDocuments();
     const totalPages = Math.ceil(totalProducts / limit);
+
 
     return res.status(200).json({
       success: true,
