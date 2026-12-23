@@ -258,7 +258,7 @@ function AdminProducts() {
             <article className="order-card" key={product._id}>
               <div className="order-head">
                 <b>{product.name}</b>
-                <span className="status-pill">${product.price}</span>
+                <span className="status-pill">{product.price}</span>
               </div>
               <p className="muted">
                 Category: {product.category} · Stock: {product.stock}
