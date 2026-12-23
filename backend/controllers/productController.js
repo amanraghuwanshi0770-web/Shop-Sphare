@@ -247,7 +247,7 @@ const deleteProduct = async (req, res) => {
     }
     return res.status(200).json({
       success: true,
-      message: " deleted successfully",
+      message: "Product deleted successfully",
       product,
     });
   } catch (error) {
