@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
 import Product from "../models/productModel.js";
-import redis from "../config/redis.js";
-
+import redis from "../confing/redis.js"
 const toSlug = (text) =>
   text
     .toLowerCase()
