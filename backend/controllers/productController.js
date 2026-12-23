@@ -173,9 +173,15 @@ const updateProducts = async (req, res) => {
     }
 
     const updates = { ...(req.body || {}) };
-    if (typeof updates.name === "string") updates.name = updates.name.trim();
-    if (typeof updates.description === "string") updates.description = updates.description.trim();
-    if (typeof updates.category === "string") updates.category = updates.category.trim();
+    if (typeof updates.name === "string") 
+      updates.name = updates.name.trim();
+
+    if (typeof updates.description === "string") 
+      updates.description = updates.description.trim();
+
+    if (typeof updates.category === "string") 
+      updates.category = updates.category.trim();
+    
     if (typeof updates.slug === "string" && updates.slug.trim()) {
       updates.slug = toSlug(updates.slug);
     }
